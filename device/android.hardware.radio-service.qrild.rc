@@ -1,5 +1,0 @@
-service vendor.radio-qrild /vendor/bin/hw/android.hardware.radio-service.qrild
-    class hal
-    user radio
-    group radio system inet net_admin
-    capabilities NET_ADMIN

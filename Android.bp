@@ -6,6 +6,7 @@ cc_binary {
     name: "android.hardware.radio-service.qrild",
     vendor: true,
     relative_install_path: "hw",
+    installable: false,
     srcs: [
         "src/data.cc",
         "src/data_call.c",
@@ -31,6 +32,4 @@ cc_binary {
         "-Wno-unused-parameter",
         "-Wno-deprecated-declarations",
     ],
-    init_rc: ["device/android.hardware.radio-service.qrild.rc"],
-    vintf_fragments: ["device/android.hardware.radio-service.qrild.xml"],
 }

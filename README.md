@@ -41,3 +41,11 @@ to understand how to enable the HAL, etc.
 
 * [Libqril](https://github.com/aospm/libqril)
 * linux-msm QRTR (`libqrtr`), including the `qril_` QMI helpers
+
+## APEX
+
+The HAL ships as the vendor APEX `com.android.hardware.radio.qrild`.
+The APEX manifest name is `com.android.hardware.radio`, so the payload
+is mounted at `/apex/com.android.hardware.radio/`. Packaging rules live
+in `apex/`. Install the APEX module from the product makefile; the
+service binary is not installed onto `/vendor` on its own.

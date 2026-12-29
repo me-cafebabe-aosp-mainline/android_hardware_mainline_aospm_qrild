@@ -1,0 +1,8 @@
+service vendor.radio-qrild /apex/com.android.hardware.radio/bin/hw/android.hardware.radio-service.qrild
+    class hal
+    user radio
+    group radio system inet net_admin
+    capabilities NET_ADMIN
+
+on property:apex.com.android.hardware.radio.ready=true
+    start vendor.radio-qrild

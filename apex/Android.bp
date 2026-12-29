@@ -1,0 +1,42 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "android.hardware.radio-service.qrild.rc",
+    src: "android.hardware.radio-service.qrild.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "android.hardware.radio-service.qrild.xml",
+    src: "android.hardware.radio-service.qrild.xml",
+    sub_dir: "vintf",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "android.hardware.telephony.qrild.xml",
+    src: "android.hardware.telephony.qrild.xml",
+    sub_dir: "permissions",
+    installable: false,
+}
+
+apex {
+    name: "com.android.hardware.radio.qrild",
+    manifest: "apex_manifest.json",
+    key: "com.android.hardware.key",
+    certificate: ":com.android.hardware.certificate",
+    file_contexts: "file_contexts",
+    updatable: false,
+    vendor: true,
+
+    binaries: [
+        "android.hardware.radio-service.qrild",
+    ],
+    prebuilts: [
+        "android.hardware.radio-service.qrild.rc",
+        "android.hardware.radio-service.qrild.xml",
+        "android.hardware.telephony.qrild.xml",
+    ],
+}
