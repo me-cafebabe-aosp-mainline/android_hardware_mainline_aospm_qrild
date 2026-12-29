@@ -22,7 +22,7 @@ static void handle_wms_event(struct qmi_header *hdr, size_t len)
 	struct wms_event_report_ind *ind = WMS_EVENT_REPORT_IND_NEW;
 	int rc;
 
-	rc = qmi_decode_message2(hdr, len, ind);
+	rc = qril_qmi_decode_message(hdr, len, ind);
 	if (rc < 0 || !ind->transfer_route_valid) {
 		log_error("WMS event report without a transferred message (%d)", rc);
 		free(ind);

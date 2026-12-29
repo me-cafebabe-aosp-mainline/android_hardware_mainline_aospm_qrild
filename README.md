@@ -16,8 +16,7 @@ main branch for reference.
 
 Libqril has been rewritten to be a standalone library, [it can be found
 here](https://github.com/aospm/libqril). It now has a well defined API and makes
-use of new versions of [qmic](https://github.com/aospm/qmic) and
-[qrtr](https://github.com/aospm/qrtr).
+use of [qmic](https://github.com/aospm/qmic) and linux-msm QRTR.
 
 As it stands, qrild needs to be mostly rewritten to make use of the new libqril
 library, this should offer a lot of improvements, reducing the size of the
@@ -41,3 +40,4 @@ to understand how to enable the HAL, etc.
 ## Dependencies
 
 * [Libqril](https://github.com/aospm/libqril)
+* linux-msm QRTR (`libqrtr`), including the `qril_` QMI helpers
